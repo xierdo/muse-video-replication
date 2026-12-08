@@ -1,0 +1,5 @@
+name: "muse_video_replication"
+title: "Muse Video 1:1 Replication"
+description: "Reverse-engineer a reference video into a Meta Muse Video prompt package with forensic measurement, shot-type prompt templates, segmenting over-10s videos, the 5 Muse pitfalls, and targeted rework when the output drifts. Use when asked to turn a reference video into a Muse prompt or to fix a Muse output that does not match."
+category: "Work and knowledge"
+include_in_prompt: true
