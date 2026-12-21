@@ -3,7 +3,7 @@ name: x-research-to-skill
 description: Research X posts, mirror pages, GitHub projects, articles and transcripts; verify evidence, costs and licenses; filter for practical ecommerce or automation value; turn proven methods into reusable Agent Skills. Use for 看帖子、镜像、筛选工具、判断是否值得安装、改造成 Skill.
 ---
 
-# X Research to Skill v2.1.0
+# X Research to Skill v2.2.0
 
 ## Objective
 Convert external knowledge into useful, reproducible workflows, not a collection of links. Prefer free, local, open tools and existing subscriptions. Never assume a free repository implies free runtime.
@@ -32,6 +32,13 @@ Convert external knowledge into useful, reproducible workflows, not a collection
 - If local execution is available, run the script from the user's authorized environment and inspect its output; never claim an execution on the user's computer based on a GitHub commit or a cloud sandbox run. Treat source ID, author, and full article completeness as separate validation gates.
 - Failure recovery priority: existing connected tab → supported browser handoff or local runner → public indexed source. Only request pasted text as a last resort; screenshots are not a default workflow. Do not promise a future result or automatic cross-device access.
 - Regression evidence (2026-12-21): user reported the mirror could open, but the browser read returned an originating-browser-context requirement and web fetch could not access the mirror/API. This is a session-access limitation; exact post text remained unverified. No claim of a successful end-to-end retrieval.
+
+## 1C. Verified browser read and linked-article continuation (v2.2)
+- A successful `mcp__Browser__list_tabs` followed by `mcp__Browser__get_tab_context` on the user's authorized connected browser is a verified retrieval route. In the 2026-12-21 regression run, tab discovery found the exact Xitter status URL and the page context returned the exact author, status ID, date, original Chinese post text, engagement metadata, and a linked article title/URL. Mark the post as exact-post-read; mark the linked article as preview-only until its own URL is opened and its body read.
+- After reading a post, inspect every first-party article / note / thread link. Treat it as a separate source document. If navigation controls are available, open the exact linked article URL and read its full body. If Chat-mode browser is read-only, present the exact article URL as the next clickable link; ask the user to open that article in the same connected browser session and say “继续”, then discover tabs again and read the matching tab. Do not ask for screenshots or pasted text while this route remains available.
+- Verify the article tab URL contains the expected author and article/status identifier. If the browser context contains only a teaser/preview, keep searching the article route; do not summarize the teaser as the full article.
+- Do not confuse page title or preview copy with the article body. Clearly separate (a) exact post text, (b) article preview, (c) full article body, and (d) unrelated replies.
+- Regression test passed: exact Xitter post context read in connected desktop browser on 2026-12-21. Article body not yet retrieved; linked-article continuation remains pending.
 
 ## 2. Due diligence
 For each candidate, inspect README, license, dependency manifests, install instructions, pricing, API requirements, supported OS, maintenance activity, and required permissions. Check existing skills for overlap. Mark each field verified, inferred, or unknown.
