@@ -3,7 +3,7 @@ name: x-research-to-skill
 description: Research X posts, mirror pages, GitHub projects, articles and transcripts; verify evidence, costs and licenses; filter for practical ecommerce or automation value; turn proven methods into reusable Agent Skills. Use for 看帖子、镜像、筛选工具、判断是否值得安装、改造成 Skill.
 ---
 
-# X Research to Skill v2.0.0
+# X Research to Skill v2.1.0
 
 ## Objective
 Convert external knowledge into useful, reproducible workflows, not a collection of links. Prefer free, local, open tools and existing subscriptions. Never assume a free repository implies free runtime.
@@ -24,6 +24,14 @@ Convert external knowledge into useful, reproducible workflows, not a collection
 - If browser capabilities exist, inspect an authorized browser session as the final fallback. In Chat mode read an already-open tab; for navigation use Work mode if supported. Do not claim local access or installation without verification. If neither route is available, provide an exact public link or one local command; ask for pasted text only after exhausting available routes.
 - Record outcome for each attempted route as exact/partial/unavailable, HTTP error (if actually observed), DNS/network failure, tool fetch limitation, rate limit or sign-in requirement. Never infer that a mirror is offline solely because an agent's web tool cannot read it. Never infer deletion from retrieval failure.
 - Regression cases: a healthy mirror with failed web fetch is unavailable in this environment, not offline; a matching author reply with a different status ID is partial; a matching API ID with different author is rejected; an article excerpt without body is partial; a local DNS failure is an environment blocker. Update this skill only with evidence, and label offline fixtures versus live tests.
+
+## 1B. User-opened mirror recovery and session routing (v2.1)
+- When the user says a link or mirror is open (e.g. “打开了”, “可以打开了”), immediately attempt to read the authorized browser's existing tab. Do not restart the generic mirror search or ask for screenshots by default. Match the tab URL to the exact status ID and read the actual text, expanding the article only through supported browser controls if required.
+- If Chat browser access reports that the originating browser context is required, classify this as BROWSER_CONTEXT_REQUIRED, not a mirror outage. If available, use the supported browser handoff; otherwise give the single concrete instruction to continue the same conversation in the connected desktop browser, with the already-open mirror tab retained. Retry the tab read when the user confirms. Do not assert a successful connection without a tool result.
+- If the user confirms a mirror opens, record it as user-reported reachable, not independently verified full content. Prefer that URL in the next retrieval attempt. Do not repeatedly ask the user to open different mirrors or copy screenshots while a supported text-read route is available.
+- If local execution is available, run the script from the user's authorized environment and inspect its output; never claim an execution on the user's computer based on a GitHub commit or a cloud sandbox run. Treat source ID, author, and full article completeness as separate validation gates.
+- Failure recovery priority: existing connected tab → supported browser handoff or local runner → public indexed source. Only request pasted text as a last resort; screenshots are not a default workflow. Do not promise a future result or automatic cross-device access.
+- Regression evidence (2026-12-21): user reported the mirror could open, but the browser read returned an originating-browser-context requirement and web fetch could not access the mirror/API. This is a session-access limitation; exact post text remained unverified. No claim of a successful end-to-end retrieval.
 
 ## 2. Due diligence
 For each candidate, inspect README, license, dependency manifests, install instructions, pricing, API requirements, supported OS, maintenance activity, and required permissions. Check existing skills for overlap. Mark each field verified, inferred, or unknown.
