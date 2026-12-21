@@ -3,7 +3,7 @@ name: x-research-to-skill
 description: Research X posts, mirror pages, GitHub projects, articles and transcripts; verify evidence, costs and licenses; filter for practical ecommerce or automation value; turn proven methods into reusable Agent Skills. Use for 看帖子、镜像、筛选工具、判断是否值得安装、改造成 Skill.
 ---
 
-# X Research to Skill v2.2.0
+# X Research to Skill v2.3.0
 
 ## Objective
 Convert external knowledge into useful, reproducible workflows, not a collection of links. Prefer free, local, open tools and existing subscriptions. Never assume a free repository implies free runtime.
@@ -39,6 +39,12 @@ Convert external knowledge into useful, reproducible workflows, not a collection
 - Verify the article tab URL contains the expected author and article/status identifier. If the browser context contains only a teaser/preview, keep searching the article route; do not summarize the teaser as the full article.
 - Do not confuse page title or preview copy with the article body. Clearly separate (a) exact post text, (b) article preview, (c) full article body, and (d) unrelated replies.
 - Regression test passed: exact Xitter post context read in connected desktop browser on 2026-12-21. Article body not yet retrieved; linked-article continuation remains pending.
+
+## 1D. Independent Chinese post index fallback (v2.3)
+- When exact-ID searches fail, search the original handle (case-insensitive) on public index sites including https://xzhishu.com/ (KOL pages, popular tweets, popular articles) and https://www.sotwe.com/ (author profile). These are independent discovery sources, not guaranteed full mirrors.
+- Search handle + publication date + topic if known. Follow a result's original X link and match the numeric status ID before attributing its text. When an index has only title, preview, a stale profile, or no original ID, label it related/partial rather than exact. Never substitute an adjacent post solely because its author and topic match.
+- Verified on 2026-12-21: public web search returned Xzhishu indexed text for a different post by the requested author and article ranking titles; the requested ID remained unmatched. This proves a useful discovery fallback, not successful target retrieval.
+- A continuously connected desktop does not establish that every mobile/chat turn has the originating browser context. Use the browser tool result as authority; avoid repeatedly asking to reconnect a device when the actual failure is session scope.
 
 ## 2. Due diligence
 For each candidate, inspect README, license, dependency manifests, install instructions, pricing, API requirements, supported OS, maintenance activity, and required permissions. Check existing skills for overlap. Mark each field verified, inferred, or unknown.
